@@ -6,13 +6,59 @@ from flask import (
 
 from .db import get_db
 #decimal import for weight value in WorkoutExercise
-from decimal import Decimal
+#from decimal import Decimal  #this import is no longer needed
 #datetime import for the date value in Goal
 from datetime import date
 
 bp = Blueprint('log', __name__)
 
 #define code here
+
+@bp.route('/log_workout', methods=['GET', 'POST'])
+def log_workout():
+    if request.method == 'POST':
+        db = get_db() #connection to database
+        #insert into the table using parameterized query
+        db.execute(
+            "INSERT INTO WorkoutExercise (workoutId, exerciseId, sets, reps, weight) VALUES (?, ?, ?, ?, ?)",
+            (request.form['workoutId'], request.form['exerciseId'], request.form['sets'], request.form['reps'], request.form['weight'])
+        )
+        db.commit() #commit changes
+        flash('Workout Log Successful!')
+        return redirect(url_for('log.log_workout'))
+    return render_template('log_workout.html')
+
+@bp.route('/log_routine', methods['GET', 'POST'])
+def log_routine():
+    if request.method == 'POST':
+        db = get_db() #connection to database
+        #insert into the table using parameterized query
+        db.execute(
+            "INSERT INTO Routine (routineId, userId, name, targetArea, details) VALUES (?, ?, ?, ?, ?)",
+            (request.form['routineId'], request.form['userId'], request.form['name'], request.form['targetArea'], request.form['details'])
+        )
+        db.commit() #commit changes
+        flash('Routine Successfully Saved!')
+        return redirect(url_for('log.log_routine')
+    return render_template('log_routine.html')
+
+@bp.route('/progress', methods['GET', 'POST'])
+def progress():
+    if request.method == 'POST':
+        db = get_db() #connection to database
+        target_date = date.fromisoformat(request.form['targetDate'])
+        #insert into the table using parameterized query
+        db.execute(
+            "INSERT INTO Goal (goalId, userId, description, targetDate) VALUES (?, ?, ?, ?)",
+            (request.form['goalId'], request.form['userId'], request.form['description'], targetDate)
+        )
+        db.commit() # commit changes
+        flash('Goal Added Successfully!')
+        return redirect(url_for('log.progress'))
+    return render_template('progress.html')
+
+"""
+obsolete code
 
 #connection to database
 conn = sqlite3.connect("create_tables.sql")
@@ -76,6 +122,7 @@ for row in cursor.fetchall():
     print(row)
 
 conn.close()
+"""
 
 #add:
 #from . import log
