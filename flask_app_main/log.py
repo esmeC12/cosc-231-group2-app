@@ -57,6 +57,18 @@ def progress():
         return redirect(url_for('log.progress'))
     return render_template('progress.html')
 
+#Method to update the "Completed" column of the Goal table
+@bp.route('/<int:goalId>/complete', methods=['POST'])
+def complete_goal(goalId):
+    db = get_db() #connection to database
+    #update the table
+    db.execute(
+        "UPDATE Goal SET completed = 1 WHERE goalId = ? AND userId = ?", (goalId, g.user['userId'])
+    )
+    db.commit() #commit changes
+    flash('Goal Marked as Complete!')
+    return redirect(url_for('log.progress'))
+
 """
 obsolete code
 
