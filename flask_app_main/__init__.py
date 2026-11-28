@@ -36,4 +36,8 @@ def create_app(test_config = None):
     from . import home
     app.register_blueprint(home.bp)
 
+    #imports blueprint from log.py
+    from . import log
+    app.register_blueprint(log.bp)
+
     return app
