@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Achievements{% endblock %}
+{% block content %}
+
+<h2>Earned</h2>
+<ul>
+{% for a in earned %}
+    <li><strong>{{ a['level'] }}: {{ a['name'] }}</strong> - {{ a['description'] }} (earned {{ a['dateEarned'] }})</li>
+{% else %}
+    <li>No achievements yet. Keep going!</li>
+{% endfor %}
+</ul>
+
+<h2>In Progress</h2>
+<ul>
+{% for a in in_progress %}
+    <li><strong>{{ a['level'] }}: {{ a['name'] }}</strong> - {{ a['description'] }} ({{ a['count'] }}/{{ a['needed'] }})</li>
+{% else %}
+    <li>You earned every achievement!</li>
+{% endfor %}
+</ul>
+
+<p>
+    <a href="{{ url_for('home.index') }}">← Back to Home</a>
+</p>
+{% endblock %}
